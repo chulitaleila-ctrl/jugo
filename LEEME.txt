@@ -1,0 +1,28 @@
+JUGO - compilar e instalar (Windows + FL Studio)
+
+OPCIÓN A: en la nube, sin instalar nada (GitHub)
+ 1. Crea una cuenta en github.com y un repositorio nuevo.
+ 2. Sube TODO el contenido de esta carpeta, incluida la carpeta oculta .github
+    (lo más fácil es con GitHub Desktop).
+ 3. Pestaña "Actions" > "Compilar Jugo" > espera la marca verde.
+ 4. Descarga "Jugo-VST3-Windows".
+
+OPCIÓN B: en tu PC
+ 1. Instala Visual Studio 2022 Community ("Desarrollo para el escritorio con C++"),
+    CMake y Git.
+ 2. Doble clic en compilar_windows.bat (la primera vez descarga JUCE).
+
+INSTALAR
+ Copia Jugo.vst3 (entero) a C:\Program Files\Common Files\VST3\
+ En FL Studio: Options > Manage plugins > Find installed plugins.
+ Ponlo en un slot de efectos del mixer.
+
+USO
+ Pitch / Formant: -12 a +12 semitonos. Link: el formante sigue al tono.
+ Transpose: cambia el tono. Quantize: ajusta a la nota más cercana (cromática).
+ Robot: nota fija, elegida con Pitch (0 = Do central grave, C3 MIDI 48).
+ Drive: saturación. Mix: original / procesado. Doble clic reinicia una perilla.
+ MIDI (opcional): en el wrapper de Jugo pon un "MIDI input port" y usa un canal
+ "MIDI Out" con el mismo puerto para mandar notas en Quantize o Robot.
+ Funciona con una sola voz (no acordes) y tiene unos 50 ms de latencia,
+ que FL compensa al reproducir; no es ideal para monitorear en vivo.
